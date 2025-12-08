@@ -36,6 +36,8 @@ A beautiful and functional music player built with HTML, CSS, and JavaScript.
 
 This project is open source and available under the MIT License.
 
-Yükleme tamamlandıktan sonra:
-```
-https://aziz.github.io/music-player/
+
+https://azizevren.github.io/Musicplayss/
+<img width="1911" height="972" alt="Screenshot 2025-12-08 115916" src="https://github.com/user-attachments/assets/94ef6ffd-1748-4e9d-bf78-a03886a1a9ff" />
+
+
