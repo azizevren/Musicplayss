@@ -1,50 +1,101 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Nostalgisches Radio</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="aziz4.css">
 </head>
 <body>
-    <div class="player-container" id="playContainer">
-        <div class="album-art">
-            <img src="musicimg.jpg" alt="Album art" id="albumArt">
-        </div>
+    <!-- Dynamically blurred background image -->
+    <div class="bg-blur" id="bgBlur"></div>
+    <div class="bg-overlay"></div>
 
-        <div class="song-info">
-            <div class="song-title" id="songTitle">Summer Vibes</div>
-            <div class="song-artist" id="songArtist">Populer Artist</div>
+    <div class="app-container">
+        <div class="player-container" id="playContainer">
+            <!-- Main player top -->
+            <div class="player-main">
+                <div class="album-art-container">
+                    <img src="https://picsum.photos/seed/jazzradio/500/500" alt="Album art" id="albumArt" class="album-art">
+                    <div class="vinyl-hole"></div>
+                </div>
 
-            <div class="progress-container" id="progressContainer">
-                <div class="progress-bar" id="progressBar"></div>
+                <div class="song-info">
+                    <h1 class="song-title" id="songTitle">Nostalgische Schallplatte</h1>
+                    <h2 class="song-artist" id="songArtist">Radio</h2>
+                </div>
+
+                <div class="progress-wrapper">
+                    <div class="time-info">
+                        <span id="currentTime">0:00</span>
+                        <span id="duration">0:00</span>
+                    </div>
+                    <div class="progress-container" id="progressContainer">
+                        <div class="progress-bar" id="progressBar">
+                            <div class="progress-knob"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button class="control-btn secondary" id="shuffleBtn" title="Zufallswiedergabe"><i class="fas fa-random"></i></button>
+                    <button class="control-btn" id="prevBtn" title="Vorheriges"><i class="fas fa-step-backward"></i></button>
+                    <button class="control-btn play-btn" id="playBtn" title="Abspielen"><i class="fas fa-play" id="playIcon"></i></button>
+                    <button class="control-btn" id="nextBtn" title="Nächstes"><i class="fas fa-step-forward"></i></button>
+                    <div class="volume-container">
+                        <i class="fas fa-volume-up volume-icon"></i>
+                        <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="70">
+                    </div>
+                </div>
+
+                <!-- Action Bar (Social) -->
+                <div class="action-bar">
+                    <button class="action-btn" id="likeBtn" title="Gefällt mir"><i class="far fa-heart" id="likeIcon"></i></button>
+                    <button class="action-btn" id="saveBtn" title="Speichern"><i class="far fa-bookmark" id="saveIcon"></i></button>
+                    <button class="action-btn" id="commentBtn" title="Kommentieren"><i class="far fa-comment-dots"></i></button>
+                    <button class="action-btn" id="downloadBtn" title="Herunterladen"><i class="fas fa-cloud-download-alt"></i></button>
+                </div>
             </div>
 
-            <div class="time-info">
-                <span id="currentTime">0:00</span>
-                <span id="duration">0:00</span>
+            <!-- Custom Modal View for Comments -->
+            <div class="comment-modal-backdrop" id="commentModalBackdrop">
+                <div class="comment-modal">
+                    <h3>Kommentar hinzufügen</h3>
+                    <textarea id="commentInput" placeholder="Hinterlasse eine Erinnerung an das klassische Radio..."></textarea>
+                    <div class="comment-actions">
+                        <button class="cancel-btn" id="cancelCommentBtn">Abbrechen</button>
+                        <button class="submit-btn" id="submitCommentBtn">Senden</button>
+                    </div>
+                </div>
             </div>
 
-            <div class="controls">
-                <button class="control-btn" id="prevBtn" title="Previous">⏮</button>
-                <button class="control-btn play-btn" id="playBtn" title="Play">▶</button>
-                <button class="control-btn" id="nextBtn" title="Next">⏭</button>
-                <button class="control-btn" id="shuffleBtn" title="Shuffle">🔀</button>
-            </div>
+            <!-- Bottom Playlist Toggle -->
+            <button class="playlist-toggle-btn" id="playlistToggleBtn">
+                <i class="fas fa-chevron-up"></i> Playlist entdecken 
+            </button>
 
-            <div class="volume-control">
-                <span class="volume-icon">🔊</span>
-                <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="70">
-            </div>
-        </div>
-
-        <div class="playlist">
-            <div class="playlist-title">PlayList</div>
-            <div id="playlistContainer">
-                
+            <!-- Full-Screen Playlist Modal -->
+            <div class="playlist-modal" id="playlistModal">
+                <div class="playlist-header">
+                    <h3><i class="fas fa-record-vinyl"></i> Retro Klassiker</h3>
+                    <button class="close-playlist" id="closePlaylistBtn"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="playlist-container" id="playlistContainer">
+                    <!-- Dynamically filled by JS -->
+                </div>
             </div>
         </div>
     </div>
+
+    <!-- Hidden link trigger for downloads -->
+    <a id="downloadTrigger" style="display: none;"></a>
+
     <audio id="audio"></audio>
     <script src="aziz4.js"></script>
 </body>
